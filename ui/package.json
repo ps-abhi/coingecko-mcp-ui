@@ -12,6 +12,7 @@
     "@crayonai/react-core": "^0.7.6",
     "@crayonai/react-ui": "^0.9.11",
     "@crayonai/stream": "^0.6.4",
+    "eventsource-parser": "^3.0.6",
     "lucide-react": "^0.562.0",
     "next": "16.1.1",
     "react": "19.2.3",

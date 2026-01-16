@@ -1,26 +1,899 @@
 @import "tailwindcss";
 
+/* ========================================
+   COINGECKO ASSISTANT - GLASSMORPHISM THEME
+   ======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --background: #0a0a0f;
+  --foreground: #f0f0f5;
+
+  /* Gradient Colors */
+  --gradient-start: #1a1a2e;
+  --gradient-mid: #16213e;
+  --gradient-end: #0f0f23;
+
+  /* Accent Colors */
+  --accent-primary: #6366f1;
+  --accent-secondary: #8b5cf6;
+  --accent-tertiary: #a855f7;
+  --accent-glow: rgba(99, 102, 241, 0.4);
+
+  /* Crypto Colors */
+  --crypto-positive: #10b981;
+  --crypto-negative: #ef4444;
+  --crypto-positive-glow: rgba(16, 185, 129, 0.3);
+  --crypto-negative-glow: rgba(239, 68, 68, 0.3);
+
+  /* Glass Effect */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-blur: 20px;
+
+  /* Claymorphism */
+  --clay-bg: linear-gradient(145deg, rgba(30, 30, 45, 0.9), rgba(20, 20, 35, 0.9));
+  --clay-shadow-light: -8px -8px 20px rgba(60, 60, 80, 0.15);
+  --clay-shadow-dark: 8px 8px 20px rgba(0, 0, 0, 0.5);
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ========================================
+   ANIMATED BACKGROUND
+   ======================================== */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Geist Sans', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(99, 102, 241, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 92, 246, 0.1), transparent),
+    radial-gradient(ellipse 50% 30% at 50% 80%, rgba(168, 85, 247, 0.08), transparent),
+    linear-gradient(180deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+  z-index: -1;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 1;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.9;
+  }
+}
+
+/* Floating orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: float 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--accent-primary), transparent);
+  top: -100px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--accent-secondary), transparent);
+  bottom: -50px;
+  left: -50px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--accent-tertiary), transparent);
+  top: 40%;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+/* ========================================
+   GLASSMORPHISM UTILITIES
+   ======================================== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 60px var(--accent-glow);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Claymorphism card */
+.clay-card {
+  background: var(--clay-bg);
+  border-radius: 24px;
+  box-shadow:
+    var(--clay-shadow-light),
+    var(--clay-shadow-dark),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.clay-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    -10px -10px 25px rgba(60, 60, 80, 0.2),
+    10px 10px 25px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+.header-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 35, 0.95) 0%,
+    rgba(20, 20, 35, 0.8) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo-glow {
+  text-shadow:
+    0 0 20px var(--accent-glow),
+    0 0 40px rgba(139, 92, 246, 0.3);
+}
+
+/* ========================================
+   CRAYON COMPONENT OVERRIDES
+   ======================================== */
+
+/* Root CSS Variables for Crayon - Override with maximum specificity */
+:root,
+html,
+body,
+#__next,
+[data-theme],
+.dark {
+  --crayon-background-fills: transparent !important;
+  --crayon-container-fills: rgba(20, 20, 35, 0.95) !important;
+  --crayon-sunk-fills: rgba(30, 30, 50, 0.8) !important;
+  --crayon-overlay-fills: rgba(0, 0, 0, 0.6) !important;
+  --crayon-chat-container-bg: transparent !important;
+  --crayon-chat-assistant-response-bg: transparent !important;
+  --crayon-chat-assistant-response-text: rgba(255, 255, 255, 0.95) !important;
+  --crayon-chat-user-response-bg: rgba(99, 102, 241, 0.2) !important;
+  --crayon-chat-user-response-text: rgba(255, 255, 255, 1) !important;
+  --crayon-primary-text: rgba(255, 255, 255, 1) !important;
+  --crayon-secondary-text: rgba(161, 161, 170, 1) !important;
+  --crayon-disabled-text: rgba(113, 113, 122, 1) !important;
+  --crayon-stroke-default: rgba(255, 255, 255, 0.1) !important;
+  --crayon-stroke-emphasis: rgba(99, 102, 241, 0.5) !important;
+  --crayon-interactive-accent: rgba(99, 102, 241, 1) !important;
+  --crayon-rounded-s: 8px;
+  --crayon-rounded-m: 12px;
+  --crayon-rounded-l: 16px;
+  --crayon-rounded-xl: 20px;
+  --crayon-rounded-2xl: 24px;
+  --crayon-spacing-2xs: 4px;
+  --crayon-spacing-xs: 8px;
+  --crayon-spacing-s: 12px;
+  --crayon-spacing-m: 16px;
+  --crayon-spacing-l: 24px;
+  --crayon-spacing-xl: 32px;
+}
+
+/* Global background override for any white elements */
+[class*="crayon"] {
+  --crayon-background-fills: transparent !important;
+  --crayon-chat-container-bg: transparent !important;
+}
+
+/* Main Shell Container */
+.crayon-shell-container {
+  background: transparent !important;
+  padding: 0 !important;
+  height: 100% !important;
+}
+
+/* Thread Wrapper */
+.crayon-shell-thread-wrapper {
+  background: transparent !important;
+}
+
+/* Chat Panel */
+.crayon-shell-thread-chat-panel {
+  background: transparent !important;
+}
+
+/* Sidebar Styling */
+.crayon-shell-sidebar-container {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 35, 0.95) 0%,
+    rgba(15, 15, 28, 0.98) 100%
+  ) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.crayon-shell-sidebar-header__agent-name {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.crayon-shell-sidebar-separator {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  ) !important;
+}
+
+/* Thread List */
+.crayon-shell-thread-button {
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+}
+
+.crayon-shell-thread-button:hover {
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+.crayon-shell-thread-button--selected {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(139, 92, 246, 0.15) 100%
+  ) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+}
+
+.crayon-shell-thread-button-title {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.crayon-shell-new-chat-button {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(139, 92, 246, 0.15) 100%
+  ) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  border-radius: 12px !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+
+.crayon-shell-new-chat-button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.3) 0%,
+    rgba(139, 92, 246, 0.25) 100%
+  ) !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Thread Container (Main Chat Area) */
+.crayon-shell-thread-container {
+  background: transparent !important;
+}
+
+.crayon-shell-thread-scroll-container {
+  background: transparent !important;
+}
+
+.crayon-shell-thread-scroll-area {
+  background: transparent !important;
+}
+
+/* Force transparent backgrounds on main content area */
+[class*="crayon-shell-thread"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Specific override for scroll area which may have white bg */
+div[class*="scroll-area"],
+div[class*="scroll-container"],
+div[class*="thread-container"],
+div[class*="thread-wrapper"],
+div[class*="chat-panel"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Nuclear option: Override any white/light backgrounds in Crayon */
+[class*="crayon-shell"]:not([class*="sidebar"]):not([class*="composer"]):not([class*="user__content"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Make sure the main content area is transparent */
+main > div {
+  background: transparent !important;
+}
+
+/* Messages */
+.crayon-shell-thread-messages {
+  max-width: 900px !important;
+}
+
+.crayon-shell-thread-message-assistant {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.crayon-shell-thread-message-assistant__content {
+  background: transparent !important;
+}
+
+.crayon-shell-thread-message-assistant__text {
+  color: rgba(255, 255, 255, 0.9) !important;
+  line-height: 1.7 !important;
+}
+
+.crayon-shell-thread-message-user__content {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.25) 0%,
+    rgba(139, 92, 246, 0.2) 100%
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  color: white !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Composer (Input Bar) */
+.crayon-shell-thread-composer {
+  padding: 16px 48px !important;
+  margin-bottom: 24px !important;
+  position: relative !important;
+  z-index: 100 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.crayon-shell-thread-composer__input-wrapper {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 50, 0.8) 0%,
+    rgba(20, 20, 40, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  padding: 16px 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+.crayon-shell-thread-composer__input-wrapper:focus-within {
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(99, 102, 241, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.crayon-shell-thread-composer__input {
+  color: white !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+.crayon-shell-thread-composer__input::placeholder {
+  color: rgba(161, 161, 170, 0.7) !important;
+}
+
+/* Send Button */
+.crayon-shell-thread-composer__input-wrapper button {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.8) 0%,
+    rgba(139, 92, 246, 0.8) 100%
+  ) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+
+.crayon-shell-thread-composer__input-wrapper button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 1) 0%,
+    rgba(139, 92, 246, 1) 100%
+  ) !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Dropdown menus */
+.crayon-shell-thread-button-dropdown-menu {
+  background: rgba(20, 20, 35, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+.crayon-shell-thread-button-dropdown-menu-item {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.crayon-shell-thread-button-dropdown-menu-item:hover {
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Loading indicator */
+.crayon-shell-thread-message-loading {
+  color: rgba(161, 161, 170, 1) !important;
+}
+
+/* Artifact Panel */
+.crayon-shell-thread-artifact-panel {
+  background: rgba(20, 20, 35, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Resizable Separator */
+.crayon-shell-resizable-separator {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.crayon-shell-resizable-separator:hover {
+  background: rgba(99, 102, 241, 0.5) !important;
+}
+
+/* Mobile Header */
+.crayon-shell-mobile-header {
+  background: rgba(20, 20, 35, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Card Overrides */
+.crayon-card {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 30, 50, 0.8) 0%,
+    rgba(20, 20, 40, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Icon Button Overrides */
+.crayon-icon-button {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.2s ease !important;
+}
+
+.crayon-icon-button:hover {
+  color: white !important;
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Text Content */
+.crayon-text-content {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Button overrides */
+.crayon-button {
+  transition: all 0.3s ease !important;
+}
+
+.crayon-button--primary {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.8) 0%,
+    rgba(139, 92, 246, 0.8) 100%
+  ) !important;
+  border: none !important;
+}
+
+.crayon-button--primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 1) 0%,
+    rgba(139, 92, 246, 1) 100%
+  ) !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* ========================================
+   CRYPTO CARD STYLES
+   ======================================== */
+
+.crypto-card {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 30, 50, 0.8) 0%,
+    rgba(20, 20, 40, 0.9) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  position: relative;
+}
+
+.crypto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+}
+
+.crypto-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(99, 102, 241, 0.1);
+}
+
+/* Positive/Negative glow effects */
+.glow-positive {
+  box-shadow: 0 0 20px var(--crypto-positive-glow);
+}
+
+.glow-negative {
+  box-shadow: 0 0 20px var(--crypto-negative-glow);
+}
+
+/* ========================================
+   TABLE STYLES
+   ======================================== */
+
+.glass-table {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(20, 20, 35, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-table thead {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 40, 60, 0.8) 0%,
+    rgba(30, 30, 50, 0.6) 100%
+  );
+}
+
+.glass-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.3s ease;
+}
+
+.glass-table tbody tr:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.08) 0%,
+    rgba(139, 92, 246, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+/* ========================================
+   CHART STYLES
+   ======================================== */
+
+.chart-container {
+  background: linear-gradient(
+    180deg,
+    rgba(25, 25, 45, 0.8) 0%,
+    rgba(15, 15, 30, 0.9) 100%
+  );
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+
+.btn-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(139, 92, 246, 0.2) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-glass:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.4) 0%,
+    rgba(139, 92, 246, 0.4) 100%
+  );
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   INPUT STYLES
+   ======================================== */
+
+.input-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.input-glass:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+.input-glass::placeholder {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   BADGE STYLES
+   ======================================== */
+
+.badge-positive {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.badge-negative {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ========================================
+   SCROLLBAR STYLES
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 20, 35, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-secondary), var(--accent-tertiary));
+}
+
+/* ========================================
+   PROSE OVERRIDES FOR TEXT
+   ======================================== */
+
+.prose-glass {
+  color: var(--text-primary);
+}
+
+.prose-glass strong {
+  color: white;
+  font-weight: 600;
+}
+
+.prose-glass code {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 6px;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875em;
+  color: #a5b4fc;
+}
+
+.prose-glass pre {
+  background: rgba(20, 20, 35, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  border: 1px solid;
+  border-image: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary)) 1;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
 }
