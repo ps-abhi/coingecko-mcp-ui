@@ -2,3 +2,8 @@ export { default as CryptoPriceTemplate } from "./CryptoPrice";
 export { default as CryptoChartTemplate } from "./CryptoChart";
 export { default as CryptoMarketTemplate } from "./CryptoMarket";
 export { default as TextTemplate } from "./TextTemplate";
+export { default as MarketDominanceTemplate } from "./MarketDominance";
+export { default as GainersLosersTemplate } from "./GainersLosers";
+export { default as CoinInsightsTemplate } from "./CoinInsights";
+export { default as SparklineCarouselTemplate } from "./SparklineCarousel";
+export { default as FollowUpSuggestionsTemplate } from "./FollowUpSuggestions";

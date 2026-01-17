@@ -120,7 +120,7 @@ next-env.d.ts
 **/.env.test.local
 **/.env.production.local
 **/.env*.local
-
+agent\.env
 # Keep sample env file
 !**/.env.sample
 !**/.env.example

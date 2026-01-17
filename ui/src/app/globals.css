@@ -79,10 +79,13 @@ body {
 }
 
 @keyframes gradientShift {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
     opacity: 1;
   }
+
   50% {
     background-position: 100% 50%;
     opacity: 0.9;
@@ -128,12 +131,16 @@ body {
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
+
   33% {
     transform: translate(30px, -30px) scale(1.05);
   }
+
   66% {
     transform: translate(-20px, 20px) scale(0.95);
   }
@@ -152,11 +159,9 @@ body {
 }
 
 .glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.02) 100%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -201,11 +206,9 @@ body {
    ======================================== */
 
 .header-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 35, 0.95) 0%,
-    rgba(20, 20, 35, 0.8) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(20, 20, 35, 0.95) 0%,
+      rgba(20, 20, 35, 0.8) 100%);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -282,11 +285,9 @@ body,
 
 /* Sidebar Styling */
 .crayon-shell-sidebar-container {
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 35, 0.95) 0%,
-    rgba(15, 15, 28, 0.98) 100%
-  ) !important;
+  background: linear-gradient(180deg,
+      rgba(20, 20, 35, 0.95) 0%,
+      rgba(15, 15, 28, 0.98) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -302,12 +303,10 @@ body,
 }
 
 .crayon-shell-sidebar-separator {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  ) !important;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent) !important;
 }
 
 /* Thread List */
@@ -321,11 +320,9 @@ body,
 }
 
 .crayon-shell-thread-button--selected {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.2) 0%,
-    rgba(139, 92, 246, 0.15) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.2) 0%,
+      rgba(139, 92, 246, 0.15) 100%) !important;
   border: 1px solid rgba(99, 102, 241, 0.3) !important;
 }
 
@@ -334,11 +331,9 @@ body,
 }
 
 .crayon-shell-new-chat-button {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.2) 0%,
-    rgba(139, 92, 246, 0.15) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.2) 0%,
+      rgba(139, 92, 246, 0.15) 100%) !important;
   border: 1px solid rgba(99, 102, 241, 0.3) !important;
   border-radius: 12px !important;
   color: white !important;
@@ -346,11 +341,9 @@ body,
 }
 
 .crayon-shell-new-chat-button:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.3) 0%,
-    rgba(139, 92, 246, 0.25) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.3) 0%,
+      rgba(139, 92, 246, 0.25) 100%) !important;
   box-shadow: 0 0 20px rgba(99, 102, 241, 0.2) !important;
 }
 
@@ -390,13 +383,13 @@ div[class*="chat-panel"] {
 }
 
 /* Make sure the main content area is transparent */
-main > div {
+main>div {
   background: transparent !important;
 }
 
 /* Messages */
 .crayon-shell-thread-messages {
-  max-width: 900px !important;
+  max-width: 1100px !important;
 }
 
 .crayon-shell-thread-message-assistant {
@@ -413,11 +406,9 @@ main > div {
 }
 
 .crayon-shell-thread-message-user__content {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.25) 0%,
-    rgba(139, 92, 246, 0.2) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.25) 0%,
+      rgba(139, 92, 246, 0.2) 100%) !important;
   backdrop-filter: blur(10px) !important;
   border: 1px solid rgba(99, 102, 241, 0.3) !important;
   color: white !important;
@@ -434,14 +425,16 @@ main > div {
   display: flex !important;
   visibility: visible !important;
   opacity: 1 !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .crayon-shell-thread-composer__input-wrapper {
-  background: linear-gradient(
-    135deg,
-    rgba(30, 30, 50, 0.8) 0%,
-    rgba(20, 20, 40, 0.9) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(30, 30, 50, 0.8) 0%,
+      rgba(20, 20, 40, 0.9) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -451,6 +444,8 @@ main > div {
     inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
   padding: 16px 20px !important;
   transition: all 0.3s ease !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .crayon-shell-thread-composer__input-wrapper:focus-within {
@@ -473,11 +468,9 @@ main > div {
 
 /* Send Button */
 .crayon-shell-thread-composer__input-wrapper button {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.8) 0%,
-    rgba(139, 92, 246, 0.8) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.8) 0%,
+      rgba(139, 92, 246, 0.8) 100%) !important;
   border: none !important;
   border-radius: 12px !important;
   color: white !important;
@@ -485,11 +478,9 @@ main > div {
 }
 
 .crayon-shell-thread-composer__input-wrapper button:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 1) 0%,
-    rgba(139, 92, 246, 1) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 1) 0%,
+      rgba(139, 92, 246, 1) 100%) !important;
   box-shadow: 0 0 20px rgba(99, 102, 241, 0.4) !important;
   transform: scale(1.05) !important;
 }
@@ -543,11 +534,9 @@ main > div {
 
 /* Card Overrides */
 .crayon-card {
-  background: linear-gradient(
-    145deg,
-    rgba(30, 30, 50, 0.8) 0%,
-    rgba(20, 20, 40, 0.9) 100%
-  ) !important;
+  background: linear-gradient(145deg,
+      rgba(30, 30, 50, 0.8) 0%,
+      rgba(20, 20, 40, 0.9) 100%) !important;
   backdrop-filter: blur(20px) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 20px !important;
@@ -576,20 +565,16 @@ main > div {
 }
 
 .crayon-button--primary {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.8) 0%,
-    rgba(139, 92, 246, 0.8) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.8) 0%,
+      rgba(139, 92, 246, 0.8) 100%) !important;
   border: none !important;
 }
 
 .crayon-button--primary:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 1) 0%,
-    rgba(139, 92, 246, 1) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 1) 0%,
+      rgba(139, 92, 246, 1) 100%) !important;
   box-shadow: 0 0 20px rgba(99, 102, 241, 0.3) !important;
 }
 
@@ -598,11 +583,9 @@ main > div {
    ======================================== */
 
 .crypto-card {
-  background: linear-gradient(
-    145deg,
-    rgba(30, 30, 50, 0.8) 0%,
-    rgba(20, 20, 40, 0.9) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(30, 30, 50, 0.8) 0%,
+      rgba(20, 20, 40, 0.9) 100%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -621,12 +604,10 @@ main > div {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent);
 }
 
 .crypto-card:hover {
@@ -658,11 +639,9 @@ main > div {
 }
 
 .glass-table thead {
-  background: linear-gradient(
-    180deg,
-    rgba(40, 40, 60, 0.8) 0%,
-    rgba(30, 30, 50, 0.6) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(40, 40, 60, 0.8) 0%,
+      rgba(30, 30, 50, 0.6) 100%);
 }
 
 .glass-table tbody tr {
@@ -671,12 +650,10 @@ main > div {
 }
 
 .glass-table tbody tr:hover {
-  background: linear-gradient(
-    90deg,
-    rgba(99, 102, 241, 0.08) 0%,
-    rgba(139, 92, 246, 0.05) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(99, 102, 241, 0.08) 0%,
+      rgba(139, 92, 246, 0.05) 50%,
+      transparent 100%);
 }
 
 /* ========================================
@@ -684,11 +661,9 @@ main > div {
    ======================================== */
 
 .chart-container {
-  background: linear-gradient(
-    180deg,
-    rgba(25, 25, 45, 0.8) 0%,
-    rgba(15, 15, 30, 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(25, 25, 45, 0.8) 0%,
+      rgba(15, 15, 30, 0.9) 100%);
   border-radius: 16px;
   padding: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -699,11 +674,9 @@ main > div {
    ======================================== */
 
 .btn-glass {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.2) 0%,
-    rgba(139, 92, 246, 0.2) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.2) 0%,
+      rgba(139, 92, 246, 0.2) 100%);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: 12px;
@@ -715,11 +688,9 @@ main > div {
 }
 
 .btn-glass:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(99, 102, 241, 0.4) 0%,
-    rgba(139, 92, 246, 0.4) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.4) 0%,
+      rgba(139, 92, 246, 0.4) 100%);
   box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
   transform: translateY(-2px);
 }
@@ -780,26 +751,28 @@ main > div {
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }
 }
 
 .shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 100%);
   background-size: 200% 100%;
   animation: shimmer 3s ease-in-out infinite;
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
   }
+
   50% {
     box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
   }
@@ -814,6 +787,7 @@ main > div {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

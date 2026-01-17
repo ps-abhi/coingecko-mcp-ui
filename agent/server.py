@@ -6,6 +6,7 @@ This server provides an SSE streaming endpoint compatible with Crayonai's stream
 
 import os
 import json
+import time
 from typing import AsyncGenerator
 from contextlib import asynccontextmanager
 
@@ -131,15 +132,27 @@ async def stream_agent_response(
         # Collect full response first (don't stream incrementally)
         collected_text = ""
         
+        start_time = time.time()
+        first_event_time = None
+        event_count = 0
+        
         async for event in runner.run_async(
             user_id="default_user",
             session_id=thread_id,
             new_message=new_message
         ):
+            if first_event_time is None:
+                first_event_time = time.time()
+                print(f"⏱️ Time to first event: {first_event_time - start_time:.2f}s")
+            
+            event_count += 1
             if hasattr(event, 'content') and event.content:
                 for part in event.content.parts:
                     if hasattr(part, 'text') and part.text:
                         collected_text += part.text
+        
+        total_time = time.time() - start_time
+        print(f"⏱️ Total LLM/MCP time: {total_time:.2f}s ({event_count} events)")
         
         if not collected_text.strip():
             yield format_sse_event("text", "I couldn't generate a response. Please try again.")
@@ -162,7 +175,16 @@ async def stream_agent_response(
                     template_type = parsed.pop("type")
                     
                     # Valid template types
-                    valid_templates = ["crypto_price", "crypto_chart", "crypto_market"]
+                    valid_templates = [
+                        "crypto_price", 
+                        "crypto_chart", 
+                        "crypto_market",
+                        "market_dominance",
+                        "gainers_losers",
+                        "coin_insights",
+                        "sparkline_carousel",
+                        "follow_up_suggestions",
+                    ]
                     
                     if template_type in valid_templates:
                         template_data = {

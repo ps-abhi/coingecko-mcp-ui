@@ -7,6 +7,11 @@ import {
   CryptoChartTemplate,
   CryptoMarketTemplate,
   TextTemplate,
+  MarketDominanceTemplate,
+  GainersLosersTemplate,
+  CoinInsightsTemplate,
+  SparklineCarouselTemplate,
+  FollowUpSuggestionsTemplate,
 } from "@/components/templates";
 import { Sparkles, TrendingUp, Coins } from "lucide-react";
 
@@ -69,6 +74,26 @@ const responseTemplates = [
   {
     name: "text",
     Component: TextTemplate,
+  },
+  {
+    name: "market_dominance",
+    Component: MarketDominanceTemplate,
+  },
+  {
+    name: "gainers_losers",
+    Component: GainersLosersTemplate,
+  },
+  {
+    name: "coin_insights",
+    Component: CoinInsightsTemplate,
+  },
+  {
+    name: "sparkline_carousel",
+    Component: SparklineCarouselTemplate,
+  },
+  {
+    name: "follow_up_suggestions",
+    Component: FollowUpSuggestionsTemplate,
   },
 ];
 
