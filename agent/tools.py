@@ -2,7 +2,7 @@
 # Custom tools for CoinGecko Generative UI Agent
 
 # This module contains hardcoded tools for testing purposes, especially for chart data
-# that is not available through the CoinGecko MCP API.
+# Initially written to check if the agent was working properly
 # """
 
 # import time

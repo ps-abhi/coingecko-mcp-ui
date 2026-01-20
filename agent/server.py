@@ -30,9 +30,9 @@ runner = InMemoryRunner(agent=root_agent, app_name="coingecko_genui")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
-    print("🚀 CoinGecko Agent Server starting...")
+    print("[STARTUP] CoinGecko Agent Server starting...")
     yield
-    print("👋 CoinGecko Agent Server shutting down...")
+    print("[SHUTDOWN] CoinGecko Agent Server shutting down...")
 
 
 app = FastAPI(
@@ -120,7 +120,7 @@ async def stream_agent_response(
         yield format_sse_event("text", "I didn't receive a message. Please try again.")
         return
     
-    print(f"🤖 Processing: {user_message}")
+    print(f"[USER] Processing: {user_message}")
     
     try:
         # Create Content object for ADK
@@ -143,7 +143,7 @@ async def stream_agent_response(
         ):
             if first_event_time is None:
                 first_event_time = time.time()
-                print(f"⏱️ Time to first event: {first_event_time - start_time:.2f}s")
+                print(f"[TIMING] Time to first event: {first_event_time - start_time:.2f}s")
             
             event_count += 1
             if hasattr(event, 'content') and event.content:
@@ -152,13 +152,13 @@ async def stream_agent_response(
                         collected_text += part.text
         
         total_time = time.time() - start_time
-        print(f"⏱️ Total LLM/MCP time: {total_time:.2f}s ({event_count} events)")
+        print(f"[TIMING] Total LLM/MCP time: {total_time:.2f}s ({event_count} events)")
         
         if not collected_text.strip():
             yield format_sse_event("text", "I couldn't generate a response. Please try again.")
             return
         
-        print(f"📝 Raw response: {collected_text[:200]}...")
+        print(f"[RESPONSE] Raw response: {collected_text[:200]}...")
         
         # Try to parse as JSON template response
         try:
@@ -191,16 +191,16 @@ async def stream_agent_response(
                             "name": template_type,
                             "templateProps": parsed
                         }
-                        print(f"✨ Emitting template: {template_type}")
+                        print(f"[TEMPLATE] Emitting template: {template_type}")
                         yield format_sse_event("tpl", json.dumps(template_data))
                         return
         except json.JSONDecodeError as e:
-            print(f"⚠️ JSON parse error: {e}")
+            print(f"[WARNING] JSON parse error: {e}")
         except Exception as e:
-            print(f"⚠️ Template parsing error: {e}")
+            print(f"[WARNING] Template parsing error: {e}")
         
         # Fall back to text response for non-template content
-        print("📄 Emitting as text response")
+        print("[TEXT] Emitting as text response")
         yield format_sse_event("text", collected_text)
                 
     except Exception as e:

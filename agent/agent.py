@@ -118,6 +118,7 @@ mcp_toolset = McpToolset(
     tool_filter=tool_filter  # Only load the 6 tools we need
 )
 
+
 # Create the agent with only MCP tools (no sample tools)
 root_agent = LlmAgent(
     model=model,
@@ -126,7 +127,7 @@ root_agent = LlmAgent(
     tools=[mcp_toolset]
 )
 
-print(f"✅ Agent created with model: openai/{LLM_MODEL_NAME}")
+print(f"[SUCCESS] Agent created with model: openai/{LLM_MODEL_NAME}")
 print(f"   Base URL: {LLM_BASE_URL}")
 print(f"   CoinGecko MCP (HTTP Streaming): {COINGECKO_MCP_URL}")
 print(f"   Tool filter enabled: {len(REQUIRED_TOOLS)} tools loaded")
